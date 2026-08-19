@@ -16,11 +16,8 @@ pipeline {
 
         stage('Package') {
             steps {
-                // Dynamically creates build-info.txt with build number and timestamp
-                sh '''
-                    echo "Build Number: ${BUILD_NUMBER}" > build-info.txt
-                    echo "Build executed on: $(date)" >> build-info.txt
-                '''
+                // Uses Windows batch command instead of Linux sh
+                bat 'echo Build Number: %BUILD_NUMBER% > build-info.txt & echo Build executed on: %date% %time% >> build-info.txt'
             }
         }
     }
